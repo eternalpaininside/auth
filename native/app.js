@@ -7,7 +7,6 @@ const SESSION_KEY = "algotrade.native.demo-session";
 const form = document.querySelector("#login-form");
 const email = document.querySelector("#email");
 const password = document.querySelector("#password");
-const remember = document.querySelector("#remember");
 const submit = document.querySelector("#submit");
 const status = document.querySelector("#status");
 const signIn = document.querySelector("#sign-in");
@@ -57,36 +56,30 @@ function validateFields() {
 function saveSession(profile) {
   try {
     localStorage.removeItem(SESSION_KEY);
-    sessionStorage.removeItem(SESSION_KEY);
-    const storage = remember.checked ? localStorage : sessionStorage;
-    storage.setItem(SESSION_KEY, JSON.stringify(profile));
-    return true;
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(profile));
   } catch {
-    return false;
+    // Вход доступен, даже если хранилище недоступно.
   }
 }
 
 function restoreSession() {
-  for (const storageName of ["localStorage", "sessionStorage"]) {
-    try {
-      const raw = window[storageName].getItem(SESSION_KEY);
-      const profile = raw ? JSON.parse(raw) : null;
-      if (profile && typeof profile.label === "string" && profile.label) {
-        return profile;
-      }
-    } catch {
-      // Продолжаем запуск, если хранилище недоступно или запись повреждена.
+  try {
+    const raw = sessionStorage.getItem(SESSION_KEY);
+    const profile = raw ? JSON.parse(raw) : null;
+    if (profile && typeof profile.label === "string" && profile.label) {
+      return profile;
     }
+  } catch {
+    // Продолжаем запуск, если хранилище недоступно или запись повреждена.
   }
   return null;
 }
 
-function showAccount(profile, moveFocus = true, saved = true) {
+function showAccount(profile, moveFocus = true) {
   password.value = "";
   signIn.hidden = true;
   account.hidden = false;
-  const note = saved ? "" : " Браузер не смог сохранить сессию.";
-  showStatus(`Вы вошли как ${profile.label}.${note}`, "success");
+  showStatus(`Вы вошли как ${profile.label}.`, "success");
   if (moveFocus) status.focus();
 }
 
@@ -113,7 +106,8 @@ async function handleSubmit(event) {
   }
 
   const profile = { label: DEMO_EMAIL };
-  showAccount(profile, true, saveSession(profile));
+  saveSession(profile);
+  showAccount(profile);
 }
 
 form.addEventListener("submit", handleSubmit);
@@ -136,7 +130,6 @@ logout.addEventListener("click", () => {
 
   account.hidden = true;
   signIn.hidden = false;
-  remember.checked = false;
   showStatus("Вы вышли из учебной сессии.");
   email.focus();
 });
