@@ -112,6 +112,14 @@ async function handleSubmit(event) {
 
 form.addEventListener("submit", handleSubmit);
 
+document.querySelector("#github-login").addEventListener("click", () => {
+  if (submit.disabled) return;
+
+  const profile = { label: "демо-пользователь GitHub" };
+  saveSession(profile);
+  showAccount(profile);
+});
+
 for (const input of [email, password]) {
   input.addEventListener("input", () => {
     setFieldError(input);
