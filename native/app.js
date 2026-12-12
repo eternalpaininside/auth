@@ -125,14 +125,6 @@ for (const input of [email, password]) {
   });
 }
 
-for (const button of document.querySelectorAll("[data-provider]")) {
-  button.addEventListener("click", () => {
-    if (submit.disabled) return;
-    const profile = { label: `демо-пользователь ${button.dataset.provider}` };
-    showAccount(profile, true, saveSession(profile));
-  });
-}
-
 logout.addEventListener("click", () => {
   for (const storageName of ["localStorage", "sessionStorage"]) {
     try {
