@@ -1,7 +1,7 @@
 :root {
   font: 16px/1.5 system-ui, sans-serif;
   color: #172a26;
-  background: #edf4f0;
+  background: linear-gradient(160deg, #f8fcff, #e1eef8);
   --accent: #006451;
   --muted: #465f57;
   --error: #a12036;
@@ -22,6 +22,8 @@ body {
 }
 
 .brand { color: var(--accent); font-size: 1.25rem; font-weight: 800; }
+
+.snowflake { margin-inline-start: .25em; color: #38738f; }
 
 main {
   display: grid;
